@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9e9ed;color:#74464f;font-family:Georgia,serif;text-align:center}
+section{padding:35px 18px;margin:15px auto;max-width:500px}
+.cover{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,#f6dce4,#fff7f2);border:8px double #c99b65;margin:12px;border-radius:12px}
+h1{font-size:38px;color:#a36b70}
+h2{color:#a36b70}
+button{background:#a66e75;color:white;border:0;padding:13px 24px;border-radius:25px;font-size:16px;margin:8px}
+.card{background:#fff9f5;border:1px solid #dfbdab;border-radius:18px;padding:25px;margin:15px auto;max-width:440px}
+.small{letter-spacing:4px;font-size:12px}
+#details{display:none}
+input,textarea{padding:12px;width:90%;margin:8px;border:1px solid #c99b9b;border-radius:8px}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+<p class="small">YOU ARE CORDIALLY INVITED</p>
+<h1>Wedding Invitation</h1>
+<p>✿ ❀ ✿</p>
+<div style="font-size:65px">💌</div>
+<h2>Open Our Invitation</h2>
+<button onclick="openInvite()">Tap To Open</button>
+</div>
+
+<div id="details">
+<section>
+<p class="small">TOGETHER WITH THEIR FAMILIES</p>
+<h1>Ali & Ayesha</h1>
+<p>Request the pleasure of your company</p>
+<p>at the celebration of their wedding</p>
+</section>
+
+<section class="card">
+<h2>✿ Save The Date ✿</h2>
+<h1>25 December 2026</h1>
+<p>Countdown</p>
+<h2 id="countdown">Loading...</h2>
+</section>
+
+<section class="card">
+<h2>Wedding Events</h2>
+<p>🌿 Mehndi — 23 December</p>
+<p>💍 Barat — 25 December</p>
+<p>🌸 Walima — 27 December</p>
+</section>
+
+<section class="card">
+<h2>Venue</h2>
+<p>Wedding Hall</p>
+<p>Lahore, Pakistan</p>
+<button onclick="window.open('https://maps.google.com/?q=Lahore')">Open Google Maps</button>
+</section>
+
+<section class="card">
+<h2>Send Your Wishes</h2>
+<input id="guest" placeholder="Your Name">
+<textarea id="message" placeholder="Your Message"></textarea>
+<button onclick="sendWish()">Send Wishes</button>
+</section>
+
+<section>
+<h2>With Love ❤️</h2>
+<p>We look forward to celebrating with you!</p>
+<button onclick="toggleMusic()">♫ Music On / Off</button>
+</section>
+</div>
+
+<script>
+function openInvite(){
+ document.getElementById('cover').style.display='none';
+ document.getElementById('details').style.display='block';
+ window.scrollTo(0,0);
+}
+function countdown(){
+ const target=new Date('2026-12-25T18:00:00+05:00');
+ const now=new Date();
+ let diff=target-now;
+ if(diff<=0){document.getElementById('countdown').innerText='The day has arrived! ❤️';return}
+ let d=Math.floor(diff/86400000);
+ let h=Math.floor(diff%86400000/3600000);
+ let m=Math.floor(diff%3600000/60000);
+ let s=Math.floor(diff%60000/1000);
+ document.getElementById('countdown').innerText=
+ d+' Days '+h+' Hours '+m+' Minutes '+s+' Seconds';
+}
+setInterval(countdown,1000);countdown();
+function sendWish(){
+ let n=document.getElementById('guest').value;
+ let m=document.getElementById('message').value;
+ if(!n||!m){alert('Please enter your name and message');return}
+ alert('Thank you '+n+'! Your message: '+m);
+}
+let audioCtx,oscillator;
+function toggleMusic(){
+ if(!audioCtx){
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  oscillator=audioCtx.createOscillator();
+  let gain=audioCtx.createGain();
+  oscillator.frequency.value=440;
+  gain.gain.value=0.025;
+  oscillator.connect(gain);gain.connect(audioCtx.destination);
+  oscillator.start();
+ }else if(audioCtx.state==='running'){audioCtx.suspend()}
+ else{audioCtx.resume()}
+}
+</script>
+</body>
+</html>
